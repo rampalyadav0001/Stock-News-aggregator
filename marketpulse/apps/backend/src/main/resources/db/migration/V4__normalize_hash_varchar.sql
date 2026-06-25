@@ -1,0 +1,3 @@
+ALTER TABLE news
+ALTER COLUMN normalized_hash TYPE VARCHAR(64);
+

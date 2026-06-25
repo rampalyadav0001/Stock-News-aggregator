@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "MarketPulse",
+  "description": "Impact-ranked market news for US, India, and Crypto.",
+  "version": "0.1.0",
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_title": "MarketPulse"
+  },
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["http://localhost:8080/*", "https://api.marketpulse.local/*"],
+  "background": {
+    "service_worker": "assets/background.js",
+    "type": "module"
+  }
+}
+

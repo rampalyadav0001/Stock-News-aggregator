@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: marketpulse-backend
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/marketpulse}
+    username: ${DATABASE_USERNAME:marketpulse}
+    password: ${DATABASE_PASSWORD:marketpulse}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: ${PORT:8080}
+
+security:
+  jwt:
+    issuer: marketpulse
+    secret: ${JWT_SECRET:change-this-development-secret-change-this}
+    access-token-minutes: 30
+    refresh-token-days: 14
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+marketpulse:
+  ingestion:
+    fixed-delay-ms: 300000
+    enabled: true
+

@@ -1,0 +1,8 @@
+$ErrorActionPreference = "Continue"
+Set-Location "$PSScriptRoot\apps\backend"
+$env:DATABASE_URL = "jdbc:postgresql://localhost:5433/marketpulse"
+$env:DATABASE_USERNAME = "marketpulse"
+$env:DATABASE_PASSWORD = "marketpulse"
+$env:JWT_SECRET = "change-this-development-secret-change-this"
+$env:OTEL_SDK_DISABLED = "true"
+& "C:\apache-maven-3.9.11\bin\mvn.cmd" spring-boot:run *> "$PSScriptRoot\backend.log"
